@@ -17,13 +17,12 @@ const Home = () => {
               subtext="Access and manage your account and transactions efficiently."
             />
 
-            <TotalBalanceBox 
-                accounts={[]}
-                totalBanks={3}
-                totalCurrentBalance={1235.45}
+            <TotalBalanceBox
+              accounts={[]}
+              totalBanks={3}
+              totalCurrentBalance={1235.45}
             />
           </header>
-
           RECENT TRANSACTIONS
         </div>
 
@@ -31,7 +30,7 @@ const Home = () => {
         <RightSidebar
           user={loggedInUser}
           transactions={[]}
-          banks={[{}, {}]}
+          banks={[{ currentBalance: 123.43 }, { currentBalance: 123.43 }]}
         />
       </section>
     </>

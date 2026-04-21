@@ -2,6 +2,7 @@
 import { type ClassValue, clsx } from "clsx";
 import qs from "query-string";
 import { twMerge } from "tailwind-merge";
+import z from "zod";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -193,3 +194,48 @@ export const getTransactionStatus = (date: Date) => {
 
   return date > twoDaysAgo ? "Processing" : "Success";
 };
+
+
+export const signInFormSchema = z.object({
+  email: z
+    .string({ error: "Email is required." })
+    .trim()
+    .email("Enter a valid email address."),
+  password: z
+    .string({ error: "Password is required." })
+    .min(8, "Password must be at least 8 characters.")
+    .max(64, "Password must be at most 64 characters."),
+});
+
+export const authFormSchema = signInFormSchema.extend({
+  firstName: z
+    .string({ error: "First name is required." })
+    .trim()
+    .min(2, "First name must be at least 2 characters."),
+  lastName: z
+    .string({ error: "Last name is required." })
+    .trim()
+    .min(2, "Last name must be at least 2 characters."),
+  address1: z
+    .string({ error: "Address is required." })
+    .trim()
+    .min(3, "Address must be at least 3 characters.")
+    .max(100, "Address must be at most 100 characters."),
+  state: z
+    .string({ error: "State is required." })
+    .trim()
+    .min(2, "State must be at least 2 characters."),
+  postalCode: z
+    .string({ error: "Postal code is required." })
+    .trim()
+    .min(3, "Postal code must be at least 3 characters."),
+  dateOfBirth: z
+    .string({ error: "Date of birth is required." })
+    .trim()
+    .min(1, "Date of birth is required."),
+  ssn: z
+    .string({ error: "SSN is required." })
+    .trim()
+    .min(4, "SSN must be at least 4 numbers.")
+    .max(4, "SSN must be at most 4 numbers."),
+});

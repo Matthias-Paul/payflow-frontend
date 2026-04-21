@@ -1,5 +1,3 @@
-/* eslint-disable no-unused-vars */
-
 declare type SearchParamProps = {
   params: { [key: string]: string };
   searchParams: { [key: string]: string | string[] | undefined };
@@ -191,9 +189,22 @@ declare interface AuthFormProps {
   type: "sign-in" | "sign-up";
 }
 
+declare interface CustomInputProps<
+  TFieldValues extends import("react-hook-form").FieldValues
+> {
+  form: import("react-hook-form").UseFormReturn<TFieldValues>;
+  name: import("react-hook-form").FieldPath<TFieldValues>;
+  label: string;
+  placeholder: string;
+  type?: React.ComponentProps<"input">["type"];
+  autoComplete?: string;
+}
+
 declare interface BankDropdownProps {
   accounts: Account[];
-  setValue?: UseFormSetValue<any>;
+  setValue?: import("react-hook-form").UseFormSetValue<
+    Record<string, unknown>
+  >;
   otherStyles?: string;
 }
 
