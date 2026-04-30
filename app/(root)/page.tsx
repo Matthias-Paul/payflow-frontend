@@ -1,10 +1,14 @@
+'use client';
+
 import HeaderBox from "@/components/HeaderBox";
 import RightSidebar from "@/components/RightSidebar";
 import TotalBalanceBox from "@/components/TotalBalanceBox";
+import { useSelector } from "react-redux";
+import { RootState } from "@/app/redux/store";
 
 const Home = () => {
 
-    const loggedInUser = { firstName: "Paul", lastName: "Matthias", email: "paulMatthias222@gmail.com"}
+    const { loggedInUser } = useSelector((state: RootState) => state.auth);
   return (
     <>
       <section className="home">
@@ -13,7 +17,7 @@ const Home = () => {
             <HeaderBox
               type="greeting"
               title="Wellcome"
-              user={loggedInUser?.firstName}
+              user={loggedInUser?.data?.firstName}
               subtext="Access and manage your account and transactions efficiently."
             />
 
@@ -28,7 +32,7 @@ const Home = () => {
 
         {/* Right sidebar */}
         <RightSidebar
-          user={loggedInUser}
+          user={loggedInUser?.data}
           transactions={[]}
           banks={[{ currentBalance: 123.43 }, { currentBalance: 123.43 }]}
         />

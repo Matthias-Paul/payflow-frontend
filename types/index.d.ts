@@ -134,6 +134,14 @@ declare type NewDwollaCustomerParams = {
   ssn: string;
 };
 
+declare interface FetchOptions {
+  method?: HttpMethod;
+  body?: unknown;
+  token?: string | null;
+  headers?: Record<string, string>;
+}
+
+
 declare interface CreditCardProps {
   account: Account;
   userName: string;
@@ -221,6 +229,7 @@ declare interface TotlaBalanceBoxProps {
 
 declare interface FooterProps {
   user: User;
+  type?:'mobile' | 'desktop';
 }
 
 declare interface RightSidebarProps {

@@ -221,6 +221,11 @@ export const authFormSchema = signInFormSchema.extend({
     .trim()
     .min(3, "Address must be at least 3 characters.")
     .max(100, "Address must be at most 100 characters."),
+  city: z
+    .string({ error: "City is required." })
+    .trim()
+    .min(3, "City must be at least 3 characters.")
+    .max(100, "City must be at most 100 characters."),
   state: z
     .string({ error: "State is required." })
     .trim()

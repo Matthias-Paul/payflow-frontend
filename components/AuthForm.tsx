@@ -9,15 +9,17 @@ import { authFormSchema, signInFormSchema } from "@/lib/utils";
 import CustomInput from "@/components/CustomInput";
 import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
-import { useState } from "react";
 import { Loader2 } from "lucide-react";
+import { useUserSignIn, useUserSignUp } from "@/app/sevices/auth.services";
 
 type AuthFormValues = z.infer<typeof authFormSchema>;
 
 const AuthForm = ({ type }: AuthFormProps) => {
   const user = null;
-  const [isLoading, setIsLoading] = useState(false);
   const formSchema = type === "sign-in" ? signInFormSchema : authFormSchema;
+  const { mutate: signUp, isPending: signUpPending } = useUserSignUp();
+  const { mutate: signIn, isPending: signInPending } = useUserSignIn();
+
 
   const form = useForm<AuthFormValues>({
     resolver: zodResolver(formSchema),
@@ -25,6 +27,7 @@ const AuthForm = ({ type }: AuthFormProps) => {
       firstName: "",
       lastName: "",
       address1: "",
+      city: "",
       state: "",
       postalCode: "",
       dateOfBirth: "",
@@ -35,9 +38,11 @@ const AuthForm = ({ type }: AuthFormProps) => {
   });
 
   const onSubmit = (data: AuthFormValues) => {
-    setIsLoading(true);
-    console.log("Auth form submitted:", data);
-    setIsLoading(false);
+    if (type === "sign-up") {
+      signUp(data);
+    } else {
+      signIn({ email: data.email, password: data.password });
+    }
   };
 
   return (
@@ -107,6 +112,15 @@ const AuthForm = ({ type }: AuthFormProps) => {
                   autoComplete="text"
                 />
 
+                <CustomInput<AuthFormValues>
+                  form={form}
+                  name="city"
+                  label="City"
+                  placeholder="Enter your city"
+                  type="text"
+                  autoComplete="text"
+                />
+
                 <div className="flex flex-col sm:flex-row w-full justify-between  ">
                   <CustomInput<AuthFormValues>
                     form={form}
@@ -167,8 +181,12 @@ const AuthForm = ({ type }: AuthFormProps) => {
           </FieldGroup>
 
           <div className="flex gap-3">
-            <Button type="submit" disabled={isLoading} className="form-btn">
-              {isLoading ? (
+            <Button
+              type="submit"
+              disabled={signUpPending || signInPending}
+              className="form-btn"
+            >
+              {signUpPending || signInPending ? (
                 <>
                   <Loader2 size={20} className="animate-spin" /> Loading...
                 </>
